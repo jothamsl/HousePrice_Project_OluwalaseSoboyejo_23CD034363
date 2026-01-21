@@ -1,0 +1,434 @@
+/*
+ * House Price Prediction System - Stylesheet
+ * Name: Oluwalase Soboyejo
+ * Matric Number: 23CD034363
+ */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    --success-gradient: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    --error-gradient: linear-gradient(135deg, #fc8181 0%, #e53e3e 100%);
+    --text-dark: #2d3748;
+    --text-medium: #4a5568;
+    --text-light: #718096;
+    --border-color: #e2e8f0;
+    --background-light: #f7fafc;
+    --white: #ffffff;
+    --shadow-sm: 0 4px 15px rgba(102, 126, 234, 0.4);
+    --shadow-md: 0 6px 20px rgba(102, 126, 234, 0.5);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --border-radius-sm: 8px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 15px;
+    --border-radius-xl: 20px;
+    --border-radius-full: 50px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.student-info {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 20px;
+    border-radius: var(--border-radius-sm);
+    display: inline-block;
+    margin-top: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.student-info span {
+    margin: 0 15px;
+}
+
+/* Card Styles */
+.card {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.card-header {
+    background: var(--secondary-gradient);
+    color: var(--white);
+    padding: 25px;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.card-header p {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Form Styles */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-group label .hint {
+    font-weight: normal;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--background-light);
+    color: var(--text-dark);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input:invalid:not(:placeholder-shown) {
+    border-color: #fc8181;
+}
+
+.form-group input::placeholder {
+    color: #a0aec0;
+}
+
+/* Button Styles */
+.btn-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn {
+    background: var(--primary-gradient);
+    color: var(--white);
+    border: none;
+    padding: 16px 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-full);
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result Styles */
+.result-container {
+    margin-top: 30px;
+    display: none;
+}
+
+.result-container.show {
+    display: block;
+    animation: slideIn 0.5s ease;
+}
+
+.result-card {
+    background: var(--success-gradient);
+    color: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+}
+
+.result-card.error {
+    background: var(--error-gradient);
+}
+
+.result-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.result-card .price {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.2;
+}
+
+.result-card .error-message {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.features-summary {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.features-summary h4 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.features-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.feature-tag {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(5px);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Info Tooltip */
+.info-tooltip {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: var(--border-color);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 18px;
+    font-size: 12px;
+    color: var(--text-medium);
+    cursor: help;
+    margin-left: 5px;
+    transition: var(--transition);
+}
+
+.info-tooltip:hover {
+    background: #cbd5e0;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    color: var(--white);
+    margin-top: 30px;
+    padding: 20px;
+    opacity: 0.9;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .student-info {
+        display: block;
+        padding: 15px;
+    }
+
+    .student-info span {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .result-card .price {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px 30px;
+    }
+
+    .result-card .price {
+        font-size: 2rem;
+    }
+
+    .features-list {
+        gap: 8px;
+    }
+
+    .feature-tag {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus States for Accessibility */
+.btn:focus,
+.form-group input:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .btn {
+        display: none;
+    }
+}

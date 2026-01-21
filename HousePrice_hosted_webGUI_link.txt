@@ -1,0 +1,31 @@
+House Price Prediction System - Submission Information
+======================================================
+
+Name: Oluwalase Soboyejo
+
+Matric Number: 23CD034363
+
+Machine Learning Algorithm Used: Random Forest Regressor
+
+Model Persistence Method: Joblib
+
+Live URL of Hosted Application: [TO BE UPDATED AFTER DEPLOYMENT]
+Example: https://houseprice-oluwalase.onrender.com
+
+GitHub Repository Link: [TO BE UPDATED AFTER CREATING REPOSITORY]
+Example: https://github.com/your-username/HousePrice_Project_OluwalaseSoboyejo_23CD034363
+
+------------------------------------------------------
+Deployment Platform: Render.com (recommended)
+------------------------------------------------------
+
+Features Used in the Model:
+1. OverallQual - Overall material and finish quality (1-10)
+2. GrLivArea - Above grade living area (sq ft)
+3. TotalBsmtSF - Total basement area (sq ft)
+4. GarageCars - Garage capacity (cars)
+5. YearBuilt - Original construction date
+6. FullBath - Number of full bathrooms above grade
+
+Course: CSC334 - Python Programming II
+Session: 2025/2026

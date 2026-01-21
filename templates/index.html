@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>House Price Prediction System</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .container {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            header {
+                text-align: center;
+                color: white;
+                margin-bottom: 30px;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            header p {
+                font-size: 1.1rem;
+                opacity: 0.9;
+            }
+
+            .student-info {
+                background: rgba(255, 255, 255, 0.15);
+                padding: 10px 20px;
+                border-radius: 8px;
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+            .student-info span {
+                margin: 0 15px;
+            }
+
+            .card {
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                overflow: hidden;
+            }
+
+            .card-header {
+                background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+                color: white;
+                padding: 25px;
+                text-align: center;
+            }
+
+            .card-header h2 {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+
+            .card-header p {
+                opacity: 0.9;
+                font-size: 0.95rem;
+            }
+
+            .card-body {
+                padding: 30px;
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            @media (max-width: 600px) {
+                .form-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .form-group {
+                position: relative;
+            }
+
+            .form-group label {
+                display: block;
+                font-weight: 600;
+                color: #4a5568;
+                margin-bottom: 8px;
+                font-size: 0.95rem;
+            }
+
+            .form-group label .hint {
+                font-weight: normal;
+                color: #718096;
+                font-size: 0.85rem;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 14px 16px;
+                border: 2px solid #e2e8f0;
+                border-radius: 10px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+                background: #f7fafc;
+            }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            .form-group input:invalid {
+                border-color: #fc8181;
+            }
+
+            .btn-container {
+                margin-top: 30px;
+                text-align: center;
+            }
+
+            .btn {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                padding: 16px 50px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                border-radius: 50px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            }
+
+            .btn:active {
+                transform: translateY(0);
+            }
+
+            .btn:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            .result-container {
+                margin-top: 30px;
+                display: none;
+            }
+
+            .result-container.show {
+                display: block;
+                animation: slideIn 0.5s ease;
+            }
+
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .result-card {
+                background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+                color: white;
+                padding: 30px;
+                border-radius: 15px;
+                text-align: center;
+            }
+
+            .result-card.error {
+                background: linear-gradient(135deg, #fc8181 0%, #e53e3e 100%);
+            }
+
+            .result-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+                opacity: 0.9;
+            }
+
+            .result-card .price {
+                font-size: 3rem;
+                font-weight: 700;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            .result-card .error-message {
+                font-size: 1.1rem;
+            }
+
+            .features-summary {
+                margin-top: 20px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.3);
+            }
+
+            .features-summary h4 {
+                font-size: 0.95rem;
+                margin-bottom: 10px;
+                opacity: 0.9;
+            }
+
+            .features-list {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .feature-tag {
+                background: rgba(255, 255, 255, 0.2);
+                padding: 5px 12px;
+                border-radius: 20px;
+                font-size: 0.85rem;
+            }
+
+            footer {
+                text-align: center;
+                color: white;
+                margin-top: 30px;
+                padding: 20px;
+                opacity: 0.9;
+            }
+
+            footer p {
+                margin: 5px 0;
+            }
+
+            .loading {
+                display: inline-block;
+                width: 20px;
+                height: 20px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                border-radius: 50%;
+                border-top-color: white;
+                animation: spin 1s ease-in-out infinite;
+                margin-right: 10px;
+                vertical-align: middle;
+            }
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .info-tooltip {
+                display: inline-block;
+                width: 18px;
+                height: 18px;
+                background: #e2e8f0;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 18px;
+                font-size: 12px;
+                color: #4a5568;
+                cursor: help;
+                margin-left: 5px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>🏠 House Price Prediction System</h1>
+                <p>Predict house prices using Machine Learning</p>
+                <div class="student-info">
+                    <span><strong>Name:</strong> Oluwalase Soboyejo</span>
+                    <span><strong>Matric No:</strong> 23CD034363</span>
+                </div>
+            </header>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Enter House Features</h2>
+                    <p>Fill in the details below to get a price prediction</p>
+                </div>
+                <div class="card-body">
+                    <form id="predictionForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="OverallQual">
+                                    Overall Quality
+                                    <span class="hint">(1-10)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Rate from 1 (Poor) to 10 (Excellent)"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="OverallQual"
+                                    name="OverallQual"
+                                    min="1"
+                                    max="10"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 7"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="GrLivArea">
+                                    Living Area
+                                    <span class="hint">(sq ft)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Above ground living area in square feet"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="GrLivArea"
+                                    name="GrLivArea"
+                                    min="300"
+                                    max="10000"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 1500"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="TotalBsmtSF">
+                                    Basement Area
+                                    <span class="hint">(sq ft)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Total basement area in square feet (0 if no basement)"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="TotalBsmtSF"
+                                    name="TotalBsmtSF"
+                                    min="0"
+                                    max="6000"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 1000"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="GarageCars">
+                                    Garage Capacity
+                                    <span class="hint">(cars)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Number of cars that fit in the garage"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="GarageCars"
+                                    name="GarageCars"
+                                    min="0"
+                                    max="5"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 2"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="YearBuilt">
+                                    Year Built
+                                    <span class="hint">(1800-2025)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Original construction year"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="YearBuilt"
+                                    name="YearBuilt"
+                                    min="1800"
+                                    max="2025"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 2005"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="FullBath">
+                                    Full Bathrooms
+                                    <span class="hint">(0-5)</span>
+                                    <span
+                                        class="info-tooltip"
+                                        title="Number of full bathrooms above ground"
+                                        >?</span
+                                    >
+                                </label>
+                                <input
+                                    type="number"
+                                    id="FullBath"
+                                    name="FullBath"
+                                    min="0"
+                                    max="5"
+                                    step="1"
+                                    required
+                                    placeholder="e.g., 2"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="btn-container">
+                            <button type="submit" class="btn" id="predictBtn">
+                                Predict House Price
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="result-container" id="resultContainer">
+                        <div class="result-card" id="resultCard">
+                            <h3 id="resultTitle">Predicted House Price</h3>
+                            <div class="price" id="predictedPrice">$0.00</div>
+                            <div class="features-summary" id="featuresSummary">
+                                <h4>Input Features Used:</h4>
+                                <div
+                                    class="features-list"
+                                    id="featuresList"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <p><strong>Algorithm:</strong> Random Forest Regressor</p>
+                <p><strong>Model Persistence:</strong> Joblib</p>
+                <p>CSC334 - Python Programming II | 2025/2026 Session</p>
+            </footer>
+        </div>
+
+        <script>
+            document
+                .getElementById("predictionForm")
+                .addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const btn = document.getElementById("predictBtn");
+                    const resultContainer =
+                        document.getElementById("resultContainer");
+                    const resultCard = document.getElementById("resultCard");
+                    const resultTitle = document.getElementById("resultTitle");
+                    const predictedPrice =
+                        document.getElementById("predictedPrice");
+                    const featuresSummary =
+                        document.getElementById("featuresSummary");
+                    const featuresList =
+                        document.getElementById("featuresList");
+
+                    // Show loading state
+                    btn.disabled = true;
+                    btn.innerHTML =
+                        '<span class="loading"></span>Predicting...';
+                    resultContainer.classList.remove("show");
+
+                    // Collect form data
+                    const formData = {
+                        OverallQual:
+                            document.getElementById("OverallQual").value,
+                        GrLivArea: document.getElementById("GrLivArea").value,
+                        TotalBsmtSF:
+                            document.getElementById("TotalBsmtSF").value,
+                        GarageCars: document.getElementById("GarageCars").value,
+                        YearBuilt: document.getElementById("YearBuilt").value,
+                        FullBath: document.getElementById("FullBath").value,
+                    };
+
+                    try {
+                        const response = await fetch("/predict", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(formData),
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            resultCard.classList.remove("error");
+                            resultTitle.textContent = "Predicted House Price";
+                            predictedPrice.textContent = data.predicted_price;
+                            featuresSummary.style.display = "block";
+
+                            // Display features
+                            featuresList.innerHTML = "";
+                            const featureLabels = {
+                                OverallQual: "Quality",
+                                GrLivArea: "Living Area",
+                                TotalBsmtSF: "Basement",
+                                GarageCars: "Garage",
+                                YearBuilt: "Year Built",
+                                FullBath: "Bathrooms",
+                            };
+
+                            for (const [key, value] of Object.entries(
+                                data.input_features,
+                            )) {
+                                const tag = document.createElement("span");
+                                tag.className = "feature-tag";
+                                const label = featureLabels[key] || key;
+                                let displayValue = value;
+                                if (
+                                    key === "GrLivArea" ||
+                                    key === "TotalBsmtSF"
+                                ) {
+                                    displayValue =
+                                        value.toLocaleString() + " sq ft";
+                                } else if (key === "GarageCars") {
+                                    displayValue = value + " cars";
+                                } else if (key === "FullBath") {
+                                    displayValue = value + " bath";
+                                }
+                                tag.textContent = `${label}: ${displayValue}`;
+                                featuresList.appendChild(tag);
+                            }
+                        } else {
+                            resultCard.classList.add("error");
+                            resultTitle.textContent = "Error";
+                            predictedPrice.textContent = "";
+                            predictedPrice.innerHTML = `<span class="error-message">${data.error}</span>`;
+                            featuresSummary.style.display = "none";
+                        }
+
+                        resultContainer.classList.add("show");
+                    } catch (error) {
+                        resultCard.classList.add("error");
+                        resultTitle.textContent = "Error";
+                        predictedPrice.innerHTML = `<span class="error-message">Network error. Please try again.</span>`;
+                        featuresSummary.style.display = "none";
+                        resultContainer.classList.add("show");
+                    }
+
+                    // Reset button
+                    btn.disabled = false;
+                    btn.innerHTML = "Predict House Price";
+                });
+        </script>
+    </body>
+</html>
