@@ -9,10 +9,10 @@ Machine Learning Algorithm Used: Random Forest Regressor
 
 Model Persistence Method: Joblib
 
-Live URL of Hosted Application: [TO BE UPDATED AFTER DEPLOYMENT]
+Live URL of Hosted Application: https://houseprice-project-oluwalasesoboyejo.onrender.com
 Example: https://houseprice-oluwalase.onrender.com
 
-GitHub Repository Link: [TO BE UPDATED AFTER CREATING REPOSITORY]
+GitHub Repository Link: https://github.com/jothamsl/HousePrice_Project_OluwalaseSoboyejo_23CD034363
 Example: https://github.com/your-username/HousePrice_Project_OluwalaseSoboyejo_23CD034363
 
 ------------------------------------------------------
